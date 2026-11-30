@@ -20,13 +20,19 @@ func TestNewDnstapMinimiserAPI(t *testing.T) {
 	if _, err := NewDnstapMinimiser(nil, logger); !errors.Is(err, ErrNilConfigProvider) {
 		t.Fatalf("nil provider err = %v, want %v", err, ErrNilConfigProvider)
 	}
-	if _, err := NewDnstapMinimiser(defaultTC, nil); !errors.Is(err, ErrNilLogger) {
+
+	// prepare config
+	tc := newDefaultTC()
+	useWritableDataDir(t, &tc)
+	setupTestMTLS(t, &tc)
+
+	if _, err := NewDnstapMinimiser(tc, nil); !errors.Is(err, ErrNilLogger) {
 		t.Fatalf("nil logger err = %v, want %v", err, ErrNilLogger)
 	}
 
 	loggerLevel := new(slog.LevelVar)
 	edm, err := NewDnstapMinimiser(
-		defaultTC, logger,
+		tc, logger,
 		WithLoggerLevel(loggerLevel),
 	)
 	if err != nil {

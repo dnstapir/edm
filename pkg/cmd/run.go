@@ -57,8 +57,8 @@ func newRunFlagSet(conf *runner.Config) (fs *flag.FlagSet) {
 	fs.IntVar(&conf.MinimiserWorkers, "minimiser-workers", conf.MinimiserWorkers, "how many minimiser workers to start (0 means same as GOMAXPROCS)")
 
 	fs.StringVar(&conf.MQTTSigningKeyFile, "mqtt-signing-key-file", conf.MQTTSigningKeyFile, "ECSDSA key used for signing MQTT messages")
-	fs.StringVar(&conf.MQTTClientKeyFile, "mqtt-client-key-file", conf.MQTTClientKeyFile, "ECSDSA client key used for authenticating to MQTT bus")
-	fs.StringVar(&conf.MQTTClientCertFile, "mqtt-client-cert-file", conf.MQTTClientCertFile, "ECSDSA client cert used for authenticating to MQTT bus")
+	fs.StringVar(&conf.MQTTClientKeyFile, "mqtt-client-key-file", conf.MQTTClientKeyFile, "[DEPRECATED]")
+	fs.StringVar(&conf.MQTTClientCertFile, "mqtt-client-cert-file", conf.MQTTClientCertFile, "[DEPRECATED]")
 	fs.StringVar(&conf.MQTTServer, "mqtt-server", conf.MQTTServer, "MQTT server we will publish events to")
 	fs.StringVar(&conf.MQTTCAFile, "mqtt-ca-file", conf.MQTTCAFile, "CA cert used for validating MQTT TLS connection, defaults to using OS CA certs")
 	// Stdlib flag has no Uint16Var; parse mqtt-keepalive by hand. The
@@ -78,8 +78,8 @@ func newRunFlagSet(conf *runner.Config) (fs *flag.FlagSet) {
 
 	fs.StringVar(&conf.HTTPCAFile, "http-ca-file", conf.HTTPCAFile, "CA cert used for validating aggregate-receiver connection, defaults to using OS CA certs")
 	fs.StringVar(&conf.HTTPSigningKeyFile, "http-signing-key-file", conf.HTTPSigningKeyFile, "ECSDSA key used for signing HTTP messages to aggregate-receiver")
-	fs.StringVar(&conf.HTTPClientKeyFile, "http-client-key-file", conf.HTTPClientKeyFile, "ECSDSA client key used for authenticating to aggregate-receiver")
-	fs.StringVar(&conf.HTTPClientCertFile, "http-client-cert-file", conf.HTTPClientCertFile, "ECSDSA client cert used for authenticating to aggregate-receiver")
+	fs.StringVar(&conf.HTTPClientKeyFile, "http-client-key-file", conf.HTTPClientKeyFile, "[DEPRECATED]")
+	fs.StringVar(&conf.HTTPClientCertFile, "http-client-cert-file", conf.HTTPClientCertFile, "[DEPRECATED]")
 	fs.StringVar(&conf.HTTPURL, "http-url", conf.HTTPURL, "Service we will POST aggregates to")
 
 	fs.BoolVar(&conf.Debug, "debug", conf.Debug, "print debug logging during operation")
