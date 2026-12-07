@@ -8,7 +8,7 @@ require (
 	github.com/eclipse/paho.golang v0.24.0
 	github.com/grafana/pyroscope-go/godeltaprof v0.1.12
 	github.com/hashicorp/golang-lru/v2 v2.0.7
-	github.com/lestrrat-go/jwx/v4 v4.7.0
+	github.com/lestrrat-go/jwx/v4 v4.7.1
 	github.com/miekg/dns v1.1.73
 	github.com/parquet-go/parquet-go v0.33.0
 	github.com/pelletier/go-toml/v2 v2.3.1
