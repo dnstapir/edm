@@ -42,8 +42,8 @@ type Config struct {
 	DataDir                       string `toml:"data-dir"`
 	MinimiserWorkers              int    `toml:"minimiser-workers"`
 	MQTTSigningKeyFile            string `toml:"mqtt-signing-key-file"`
-	MQTTClientKeyFile             string `toml:"mqtt-client-key-file" reload:"true"`
-	MQTTClientCertFile            string `toml:"mqtt-client-cert-file" reload:"true"`
+	MQTTClientKeyFile             string `toml:"mqtt-client-key-file"`  // DEPRECATED
+	MQTTClientCertFile            string `toml:"mqtt-client-cert-file"` // DEPRECATED
 	MQTTServer                    string `toml:"mqtt-server"`
 	MQTTCAFile                    string `toml:"mqtt-ca-file"`
 	MQTTKeepalive                 uint16 `toml:"mqtt-keepalive"`
@@ -53,8 +53,8 @@ type Config struct {
 	NewQnameBuffer                int    `toml:"newqname-buffer"`
 	HTTPCAFile                    string `toml:"http-ca-file"`
 	HTTPSigningKeyFile            string `toml:"http-signing-key-file"`
-	HTTPClientKeyFile             string `toml:"http-client-key-file" reload:"true"`
-	HTTPClientCertFile            string `toml:"http-client-cert-file" reload:"true"`
+	HTTPClientKeyFile             string `toml:"http-client-key-file"`  // DEPRECATED
+	HTTPClientCertFile            string `toml:"http-client-cert-file"` // DEPRECATED
 	HTTPURL                       string `toml:"http-url"`
 	Debug                         bool   `toml:"debug"`
 	DebugEnableBlockProfiling     bool   `toml:"debug-enable-blockprofiling"`
@@ -116,8 +116,6 @@ func (conf Config) Validate() (err error) {
 	if !conf.DisableMQTT {
 		for _, f := range []struct{ key, value string }{
 			{"mqtt-signing-key-file", conf.MQTTSigningKeyFile},
-			{"mqtt-client-key-file", conf.MQTTClientKeyFile},
-			{"mqtt-client-cert-file", conf.MQTTClientCertFile},
 			{"mqtt-server", conf.MQTTServer},
 		} {
 			if f.value == "" {
@@ -132,8 +130,6 @@ func (conf Config) Validate() (err error) {
 	if !conf.DisableHistogramSender {
 		for _, f := range []struct{ key, value string }{
 			{"http-signing-key-file", conf.HTTPSigningKeyFile},
-			{"http-client-key-file", conf.HTTPClientKeyFile},
-			{"http-client-cert-file", conf.HTTPClientCertFile},
 			{"http-url", conf.HTTPURL},
 		} {
 			if f.value == "" {
@@ -169,16 +165,12 @@ func DefaultConfig() (conf Config) {
 		DataDir:                       "/var/lib/dnstapir/edm",
 		MinimiserWorkers:              1,
 		MQTTSigningKeyFile:            "edm-mqtt-signer-key.pem",
-		MQTTClientKeyFile:             "edm-mqtt-client-key.pem",
-		MQTTClientCertFile:            "edm-mqtt-client.pem",
 		MQTTServer:                    "127.0.0.1:8883",
 		MQTTKeepalive:                 30,
 		QnameSeenEntries:              10_000_000,
 		NewQnameBuffer:                1000,
 		HistogramHLLExplicitThreshold: 20,
 		HTTPSigningKeyFile:            "edm-http-signer-key.pem",
-		HTTPClientKeyFile:             "edm-http-client-key.pem",
-		HTTPClientCertFile:            "edm-http-client.pem",
 		HTTPURL:                       "https://127.0.0.1:8443",
 		MetricsListenAddr:             "127.0.0.1:2112",
 		PprofListenAddr:               "127.0.0.1:6060",

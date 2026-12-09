@@ -344,18 +344,6 @@ func TestConfigValidate(t *testing.T) {
 			wantMsgs: []string{"mqtt-signing-key-file must be set unless disable-mqtt is true"},
 		},
 		{
-			name:     "mqtt enabled missing mqtt-client-key-file",
-			mutate:   func(c *Config) { c.MQTTClientKeyFile = "" },
-			wantErrs: []error{ErrInvalidConfig},
-			wantMsgs: []string{"mqtt-client-key-file must be set unless disable-mqtt is true"},
-		},
-		{
-			name:     "mqtt enabled missing mqtt-client-cert-file",
-			mutate:   func(c *Config) { c.MQTTClientCertFile = "" },
-			wantErrs: []error{ErrInvalidConfig},
-			wantMsgs: []string{"mqtt-client-cert-file must be set unless disable-mqtt is true"},
-		},
-		{
 			name:     "mqtt enabled missing mqtt-server",
 			mutate:   func(c *Config) { c.MQTTServer = "" },
 			wantErrs: []error{ErrInvalidConfig},
@@ -372,18 +360,6 @@ func TestConfigValidate(t *testing.T) {
 			mutate:   func(c *Config) { c.HTTPSigningKeyFile = "" },
 			wantErrs: []error{ErrInvalidConfig},
 			wantMsgs: []string{"http-signing-key-file must be set unless disable-histogram-sender is true"},
-		},
-		{
-			name:     "histogram sender enabled missing http-client-key-file",
-			mutate:   func(c *Config) { c.HTTPClientKeyFile = "" },
-			wantErrs: []error{ErrInvalidConfig},
-			wantMsgs: []string{"http-client-key-file must be set unless disable-histogram-sender is true"},
-		},
-		{
-			name:     "histogram sender enabled missing http-client-cert-file",
-			mutate:   func(c *Config) { c.HTTPClientCertFile = "" },
-			wantErrs: []error{ErrInvalidConfig},
-			wantMsgs: []string{"http-client-cert-file must be set unless disable-histogram-sender is true"},
 		},
 		{
 			name:     "histogram sender enabled missing http-url",
