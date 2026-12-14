@@ -3620,9 +3620,9 @@ import (
 )
 
 func (edm *DnstapMinimiser) setIgnoredQuestionNames() error {
-        <span class="cov6" title="233">conf := edm.getConfig()
+        <span class="cov5" title="233">conf := edm.getConfig()
 </span>
-        <span class="cov6" title="233">if conf.IgnoredQuestionNamesFile == "" </span>{
+        <span class="cov5" title="233">if conf.IgnoredQuestionNamesFile == "" </span>{
                 <span class="cov3" title="20">edm.ignoredQuestions.Store(nil)
                 edm.log.Info("setIgnoredQuestionNames: DNS question ignore list unset", "filename", conf.IgnoredQuestionNamesFile, "num_names", 0)
                 return nil
@@ -3630,7 +3630,7 @@ func (edm *DnstapMinimiser) setIgnoredQuestionNames() error {
 
         <span class="cov5" title="213">dawgFinder, _, err := edm.loadDawgFileStaged(conf.IgnoredQuestionNamesFile)
         if err != nil </span>{
-                <span class="cov2" title="3">if errors.Is(err, errEmptyDawgFile) </span>{
+                <span class="cov1" title="3">if errors.Is(err, errEmptyDawgFile) </span>{
                         // Treat the same as unset filename
                         <span class="cov1" title="1">edm.ignoredQuestions.Store(nil)
                         edm.log.Info("setIgnoredQuestionNames: DNS question ignore list empty", "filename", conf.IgnoredQuestionNamesFile, "num_names", 0)
@@ -3645,13 +3645,13 @@ func (edm *DnstapMinimiser) setIgnoredQuestionNames() error {
         // leave the old finder for the GC to reclaim once no reader references
         // it (see the ignoredQuestions field comment on DnstapMinimiser).
         <span class="cov5" title="210">if dawgFinder.NumAdded() &gt; 0 </span>{
-                <span class="cov5" title="142">edm.ignoredQuestions.Store(&amp;dawgFinderHolder{finder: dawgFinder})
+                <span class="cov4" title="142">edm.ignoredQuestions.Store(&amp;dawgFinderHolder{finder: dawgFinder})
 </span>        } else {
                 <span class="cov4" title="68">edm.ignoredQuestions.Store(nil)
 </span>        }
 
         <span class="cov5" title="210">if dawgFinder.NumAdded() &gt; 0 </span>{
-                <span class="cov5" title="142">edm.log.Info("setIgnoredQuestionNames: DNS question ignore list loaded", "filename", conf.IgnoredQuestionNamesFile, "num_names", dawgFinder.NumAdded())
+                <span class="cov4" title="142">edm.log.Info("setIgnoredQuestionNames: DNS question ignore list loaded", "filename", conf.IgnoredQuestionNamesFile, "num_names", dawgFinder.NumAdded())
 </span>        } else {
                 <span class="cov4" title="68">edm.log.Info("setIgnoredQuestionNames: DNS question ignore list empty, no question names will be ignored", "filename", conf.IgnoredQuestionNamesFile, "num_names", dawgFinder.NumAdded())
 </span>        }
@@ -3660,9 +3660,9 @@ func (edm *DnstapMinimiser) setIgnoredQuestionNames() error {
 }
 
 func (edm *DnstapMinimiser) setIgnoredClientIPs() error {
-        <span class="cov6" title="232">conf := edm.getConfig()
+        <span class="cov5" title="232">conf := edm.getConfig()
 </span>
-        <span class="cov6" title="232">if conf.IgnoredClientIPsFile == "" </span>{
+        <span class="cov5" title="232">if conf.IgnoredClientIPsFile == "" </span>{
                 <span class="cov3" title="19">edm.ignoredClientsIPSet.Store(nil)
                 edm.log.Info("setIgnoredClientIPs: DNS client ignore list unset", "filename", conf.IgnoredClientIPsFile, "num_cidrs", 0)
                 return nil
@@ -3670,7 +3670,7 @@ func (edm *DnstapMinimiser) setIgnoredClientIPs() error {
 
         <span class="cov5" title="213">fh, err := edm.deps.FileSystem.Open(filepath.Clean(conf.IgnoredClientIPsFile))
         if err != nil </span>{
-                <span class="cov2" title="3">return fmt.Errorf("setIgnoredClientsIPs: unable to open file: %w", err)
+                <span class="cov1" title="3">return fmt.Errorf("setIgnoredClientsIPs: unable to open file: %w", err)
 </span>        }
         <span class="cov5" title="210">defer func() </span>{
                 <span class="cov5" title="210">err := fh.Close()
@@ -3684,15 +3684,15 @@ func (edm *DnstapMinimiser) setIgnoredClientIPs() error {
         <span class="cov5" title="210">var numCIDRs uint64
         scanner := bufio.NewScanner(fh)
         for scanner.Scan() </span>{
-                <span class="cov7" title="847">if scanner.Text() == "" || strings.HasPrefix(scanner.Text(), "#") </span>{
+                <span class="cov6" title="847">if scanner.Text() == "" || strings.HasPrefix(scanner.Text(), "#") </span>{
                         // Skip empty lines and comments
                         <span class="cov2" title="4">continue</span>
                 }
-                <span class="cov7" title="843">prefix, err := netip.ParsePrefix(scanner.Text())
+                <span class="cov6" title="843">prefix, err := netip.ParsePrefix(scanner.Text())
                 if err != nil </span>{
                         <span class="cov1" title="1">return fmt.Errorf("setIgnoredClientIPs: unable to parse ignored prefix '%s'", scanner.Text())
 </span>                }
-                <span class="cov7" title="842">b.AddPrefix(prefix)
+                <span class="cov6" title="842">b.AddPrefix(prefix)
                 numCIDRs++</span>
         }
         <span class="cov5" title="209">if err := scanner.Err(); err != nil </span>{
@@ -3703,7 +3703,7 @@ func (edm *DnstapMinimiser) setIgnoredClientIPs() error {
         // least one ignored client CIDR present in the input file.
         <span class="cov5" title="209">var ipset *netipx.IPSet
         if numCIDRs &gt; 0 </span>{
-                <span class="cov5" title="141">ipset, err = b.IPSet()
+                <span class="cov4" title="141">ipset, err = b.IPSet()
                 if err != nil </span>{
                         <span class="cov0" title="0">return fmt.Errorf("setIgnoredClientIPs: IPSet creation failed: %w", err)
 </span>                }
@@ -3712,7 +3712,7 @@ func (edm *DnstapMinimiser) setIgnoredClientIPs() error {
         <span class="cov5" title="209">edm.ignoredClientsIPSet.Store(ipset)
 </span>
         <span class="cov5" title="209">if ipset != nil </span>{
-                <span class="cov5" title="141">edm.log.Info("setIgnoredClientIPs: DNS client ignore list loaded", "filename", conf.IgnoredClientIPsFile, "num_cidrs", numCIDRs)
+                <span class="cov4" title="141">edm.log.Info("setIgnoredClientIPs: DNS client ignore list loaded", "filename", conf.IgnoredClientIPsFile, "num_cidrs", numCIDRs)
 </span>        } else {
                 <span class="cov4" title="68">edm.log.Info("setIgnoredClientIPs: DNS client ignore list empty, no clients will be ignored", "filename", conf.IgnoredClientIPsFile, "num_cidrs", numCIDRs)
 </span>        }
@@ -3730,41 +3730,41 @@ type dawgFinderHolder struct {
 func (edm *DnstapMinimiser) clientIPIsIgnored(dt *dnstap.Message) bool {
         // if the query address is valid AND is on the ignore clients ip list
         // the frame is ignured, if not we let it through
-        <span class="cov7" title="899">if dt.HasFlags(dnstap.ValidQueryAddr) </span>{
+        <span class="cov6" title="1284">if dt.HasFlags(dnstap.ValidQueryAddr) </span>{
                 // Atomic snapshot - no lock on the hot path. Reload writers
                 // atomic.Store the new IPSet; readers see either old or new value
                 // per Load.
-                <span class="cov7" title="896">ipset := edm.ignoredClientsIPSet.Load()
+                <span class="cov6" title="1281">ipset := edm.ignoredClientsIPSet.Load()
 </span>                // list does not exist
-                <span class="cov7" title="896">if ipset == nil </span>{
-                        <span class="cov6" title="367">return false
+                <span class="cov6" title="1281">if ipset == nil </span>{
+                        <span class="cov5" title="482">return false
 </span>                }
                 // check against the list
-                <span class="cov6" title="529">if ipset.Contains(dt.QueryAddr) </span>{
-                        <span class="cov6" title="259">edm.promClientIPIgnored.Inc()
+                <span class="cov6" title="799">if ipset.Contains(dt.QueryAddr) </span>{
+                        <span class="cov5" title="415">edm.promClientIPIgnored.Inc()
                         return true
 </span>                }
         }
-        <span class="cov6" title="273">return false</span>
+        <span class="cov5" title="387">return false</span>
 }
 
 func (edm *DnstapMinimiser) questionIsIgnored(msg *dns.Msg) bool {
         // Atomic snapshot - no lock on the hot path. See clientIPIsIgnored
         // for the rationale.
-        <span class="cov10" title="17564">holder := edm.ignoredQuestions.Load()
+        <span class="cov10" title="70195">holder := edm.ignoredQuestions.Load()
         if holder == nil </span>{
-                <span class="cov9" title="8470">return false
+                <span class="cov9" title="24966">return false
 </span>        }
         // While uncommon, if there happens to be multiple questions in the
         // packet we consider the message ignored if any of them matches.
-        <span class="cov9" title="9094">for _, question := range msg.Question </span>{
-                <span class="cov9" title="9096">dawgIndex, _ := getDawgIndex(holder.finder, question.Name)
+        <span class="cov9" title="45229">for _, question := range msg.Question </span>{
+                <span class="cov9" title="45231">dawgIndex, _ := getDawgIndex(holder.finder, question.Name)
                 if dawgIndex != dawgNotFound </span>{
-                        <span class="cov8" title="3331">edm.promQuestionNameIgnored.Inc()
+                        <span class="cov8" title="11534">edm.promQuestionNameIgnored.Inc()
                         return true
 </span>                }
         }
-        <span class="cov8" title="5763">return false</span>
+        <span class="cov9" title="33695">return false</span>
 }
 </pre>
 		
@@ -5616,24 +5616,24 @@ func newWellKnownDomainsTracker(dawgFinder dawg.Finder, dawgModTime time.Time) (
 // well as if it was found based on a suffix string or not.
 func getDawgIndex(dawgFinder dawg.Finder, name string) (int, bool) {
         // Ignore capitalisation in labels
-        <span class="cov9" title="9121">name = strings.ToLower(name)
+        <span class="cov9" title="45256">name = strings.ToLower(name)
 </span>
         // Try exact match first
-        <span class="cov9" title="9121">dawgIndex := dawgFinder.IndexOf(name)
+        <span class="cov9" title="45256">dawgIndex := dawgFinder.IndexOf(name)
 </span>
-        <span class="cov9" title="9121">if dawgIndex == dawgNotFound </span>{
+        <span class="cov9" title="45256">if dawgIndex == dawgNotFound </span>{
                 // Next try to look up suffix matches, so for the name
                 // "www.example.com." we will check for the strings
                 // ".example.com." and ".com.".
-                <span class="cov9" title="7602">for index, end := dns.NextLabel(name, 0); !end; index, end = dns.NextLabel(name, index) </span>{
-                        <span class="cov10" title="11226">dawgIndex = dawgFinder.IndexOf(name[index-1:])
+                <span class="cov9" title="42756">for index, end := dns.NextLabel(name, 0); !end; index, end = dns.NextLabel(name, index) </span>{
+                        <span class="cov10" title="60847">dawgIndex = dawgFinder.IndexOf(name[index-1:])
                         if dawgIndex != dawgNotFound </span>{
-                                <span class="cov8" title="1829">return dawgIndex, true
+                                <span class="cov8" title="9051">return dawgIndex, true
 </span>                        }
                 }
         }
 
-        <span class="cov9" title="7292">return dawgIndex, false</span>
+        <span class="cov9" title="36205">return dawgIndex, false</span>
 }
 
 type wkdUpdate struct {
@@ -5658,7 +5658,7 @@ func (wkd *wellKnownDomainsTracker) lookup(msg *dns.Msg) (int, bool, time.Time) 
 
 func (wkd *wellKnownDomainsTracker) updateRetryer(edm *DnstapMinimiser) {
         <span class="cov3" title="12">for wu := range wkd.retryCh </span>{
-                <span class="cov2" title="3">wu.retry++
+                <span class="cov1" title="3">wu.retry++
                 if wu.retry &gt;= wu.retryLimit </span>{
                         <span class="cov1" title="1">edm.log.Info("ignoring wkd update since retry counter hit retry limit", "retry", wu.retry, "retry_limit", wu.retryLimit)
                         continue</span>
@@ -5686,7 +5686,7 @@ func (wkd *wellKnownDomainsTracker) updateRetryer(edm *DnstapMinimiser) {
 }
 
 func (wkd *wellKnownDomainsTracker) sendUpdate(pdt pseudonymised, msg *dns.Msg, dawgIndex int, suffixMatch bool, dawgModTime time.Time) {
-        <span class="cov3" title="11">wu := wkdUpdate{
+        <span class="cov2" title="11">wu := wkdUpdate{
                 dawgIndex:   dawgIndex,
                 suffixMatch: suffixMatch,
                 dawgModTime: dawgModTime,
@@ -5695,15 +5695,15 @@ func (wkd *wellKnownDomainsTracker) sendUpdate(pdt pseudonymised, msg *dns.Msg, 
 </span>        }
 
         // get an identifier based on the Query Address as the HLL Hash
-        <span class="cov3" title="11">wu.hllHash = pdt.QueryAddrAsIdentifier()
+        <span class="cov2" title="11">wu.hllHash = pdt.QueryAddrAsIdentifier()
 </span>
         // store the source of the HLL Hash
-        <span class="cov3" title="11">wu.hllDataSource = pdt.QueryAddrType
+        <span class="cov2" title="11">wu.hllDataSource = pdt.QueryAddrType
 </span>
         // Counters based on header
-        <span class="cov3" title="11">switch msg.Rcode </span>{
+        <span class="cov2" title="11">switch msg.Rcode </span>{
         case dns.RcodeSuccess:
-                <span class="cov3" title="8">wu.OKCount++</span>
+                <span class="cov2" title="8">wu.OKCount++</span>
         case dns.RcodeNameError:
                 <span class="cov1" title="1">wu.NXCount++</span>
         case dns.RcodeServerFailure:
@@ -5713,8 +5713,8 @@ func (wkd *wellKnownDomainsTracker) sendUpdate(pdt pseudonymised, msg *dns.Msg, 
         }
 
         // Counters based on question class and type
-        <span class="cov3" title="11">if msg.Question[0].Qclass == dns.ClassINET </span>{
-                <span class="cov3" title="10">switch msg.Question[0].Qtype </span>{
+        <span class="cov2" title="11">if msg.Question[0].Qclass == dns.ClassINET </span>{
+                <span class="cov2" title="10">switch msg.Question[0].Qtype </span>{
                 case dns.TypeA:
                         <span class="cov2" title="6">wu.ACount++</span>
                 case dns.TypeAAAA:
@@ -5730,26 +5730,26 @@ func (wkd *wellKnownDomainsTracker) sendUpdate(pdt pseudonymised, msg *dns.Msg, 
                 <span class="cov1" title="1">wu.NonINCount++
 </span>        }
 
-        <span class="cov3" title="11">wkd.updateCh &lt;- wu</span>
+        <span class="cov2" title="11">wkd.updateCh &lt;- wu</span>
 }
 
 func (wkd *wellKnownDomainsTracker) rotateTracker(edm *DnstapMinimiser, dawgFile string, startTime time.Time, rotationTime time.Time) (*wellKnownDomainsData, error) {
-        <span class="cov3" title="10">dawgFileChanged := false
+        <span class="cov2" title="10">dawgFileChanged := false
         var dawgFinder dawg.Finder
         var dawgModTime time.Time
 </span>
-        <span class="cov3" title="10">curSnap := wkd.snap.Load()
+        <span class="cov2" title="10">curSnap := wkd.snap.Load()
 </span>        // A SIGHUP-requested DAWG reload is applied here rather than directly
         // in applyUpdate because the histogram map keyed by DAWG index must be
         // rotated together with the finder it was built against. The request
         // flag is consumed even when loading fails, so a broken DAWG file makes
         // exactly one rotation fail instead of wedging every following one; the
         // operator fixes the file and sends a new SIGHUP.
-        <span class="cov3" title="10">if edm.dawgReloadRequested.CompareAndSwap(true, false) </span>{
+        <span class="cov2" title="10">if edm.dawgReloadRequested.CompareAndSwap(true, false) </span>{
                 <span class="cov2" title="4">var err error
                 dawgFinder, dawgModTime, err = edm.loadDawgFileStaged(dawgFile)
                 if err != nil </span>{
-                        <span class="cov2" title="3">return nil, fmt.Errorf("rotateTracker: DawgLoader.LoadDawgFile(): %w", err)
+                        <span class="cov1" title="3">return nil, fmt.Errorf("rotateTracker: DawgLoader.LoadDawgFile(): %w", err)
 </span>                }
                 <span class="cov1" title="1">dawgFileChanged = true
                 edm.log.Info("dawg file reload requested, swapping in newly loaded file", "prev_time", curSnap.dawgModTime, "cur_time", dawgModTime)</span>
