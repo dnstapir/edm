@@ -1,0 +1,1 @@
+{"alg":"EdDSA","crv":"Ed25519","d":"FuLpjPnG2MdT6zWtQ5aIDLb6_PxqNgKAhnlwT6W3avU","iss":"https://nodeman.example.com/","kid":"unit-test.example.com","kty":"OKP","x":"8UWS0vKF4SpLKh8NJwe9eRZ7OPMa4WD_-bATi5OiUek"}

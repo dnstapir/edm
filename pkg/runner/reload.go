@@ -2,7 +2,6 @@ package runner
 
 import (
 	"context"
-	"errors"
 	"os"
 	"reflect"
 )
@@ -34,12 +33,12 @@ func configUpdater(ctx context.Context, reloadCh <-chan os.Signal, edm *DnstapMi
 // applyUpdate re-reads the configuration and re-applies every reloadable
 // piece of state derived from it or from files it points at.
 //
-// The file-backed loaders (ignore lists and client certificates) are re-run
-// unconditionally: a reload request typically means file contents changed,
-// which is invisible in the Config value itself. Each loader validates its
-// input and atomically swaps the active state, so a failing loader logs an
-// error and keeps the previous state.
-func (edm *DnstapMinimiser) applyUpdate(startConf Config) {
+// The file-backed loaders (ignore lists) are re-run unconditionally: a reload
+// request typically means file contents changed, which is invisible in the
+// Config value itself. Each loader validates its input and atomically swaps
+// the active state, so a failing loader logs an error and keeps the previous
+// state.
+func (edm *DnstapMinimiser) applyUpdate(Config) {
 	edm.log.Info("configUpdater: reload requested, updating config")
 
 	oldConf := edm.getConfig()
@@ -98,40 +97,21 @@ func (edm *DnstapMinimiser) applyUpdate(startConf Config) {
 	}
 
 	if !conf.DisableHistogramSender {
-		if err := edm.loadHTTPClientCert(); err != nil {
-			edm.log.Error("configUpdater: unable to run edm.loadHTTPClientCert", "error", err)
-		}
-
 		// If the histogram sender was not enabled at startup
 		// we also need to initialize it.
+		// NOTE: initializing the histogram sender is only
+		// possible if the cert store is already initialized.
 		edm.aggregSenderMutex.RLock()
 		isUninitialized := edm.aggregSender == nil
 		edm.aggregSenderMutex.RUnlock()
 		if isUninitialized {
-			// Also make sure a client certificate is loaded
-			_, err := edm.httpClientCertStore.getClientCertificate(nil)
-			if err != nil {
-				if errors.Is(err, errNoClientCertificate) {
-					err := edm.loadHTTPClientCert()
-					if err != nil {
-						edm.log.Error("configUpdater: unable to init certs when setting up histogram sender", "error", err)
-					}
-				} else {
-					edm.log.Error("configUpdater: unable to call getClientCertificate", "error", err)
+			if edm.mTLSCertStore == nil {
+				edm.log.Error("configUpdater: restart required to setup histogram sender")
+			} else {
+				err = edm.setupHistogramSender()
+				if err != nil {
+					edm.log.Error("configUpdater: unable to setup histogram sender", "error", err)
 				}
-			}
-			err = edm.setupHistogramSender()
-			if err != nil {
-				edm.log.Error("configUpdater: unable to setup histogram sender", "error", err)
-			}
-		}
-	}
-
-	if !conf.DisableMQTT {
-		// MQTT can only be enabled/disabled at startup.
-		if !startConf.DisableMQTT {
-			if err := edm.loadMQTTClientCert(); err != nil {
-				edm.log.Error("configUpdater: unable to run edm.loadMQTTClientCert", "error", err)
 			}
 		}
 	}
