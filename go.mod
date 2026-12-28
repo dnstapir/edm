@@ -10,7 +10,7 @@ require (
 	github.com/hashicorp/golang-lru/v2 v2.0.7
 	github.com/lestrrat-go/jwx/v4 v4.7.2
 	github.com/miekg/dns v1.1.74
-	github.com/parquet-go/parquet-go v0.34.0
+	github.com/parquet-go/parquet-go v0.34.1
 	github.com/pelletier/go-toml/v2 v2.3.1
 	github.com/prometheus/client_golang v1.25.0
 	github.com/prometheus/client_model v0.6.3
